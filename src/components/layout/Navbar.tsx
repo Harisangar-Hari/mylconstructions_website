@@ -25,10 +25,18 @@ const routes = [
     name: "Services",
     path: "/services",
     subItems: [
-      { name: "Residential", path: "/services/residential" },
-      { name: "Commercial", path: "/services/commercial" },
-      { name: "Interior Design", path: "/services/interior-design" },
-      { name: "Architecture", path: "/services/architecture" },
+      { name: "3D", path: "/services/3D" },
+      { name: "carpentry", path: "/services/carpentry" },
+      { name: "ceiling", path: "/services/ceiling" },
+      { name: "demo", path: "/services/demo" },
+      { name: "electrical", path: "/services/electrical" },
+      { name: "exterior", path: "/services/exterior" },
+      { name: "flooring", path: "/services/flooring" },
+      { name: "masonary", path: "/services/masonary" },
+      { name: "pavement", path: "/services/pavement" },
+      { name: "renovation", path: "/services/renovation" },
+      { name: "weilding", path: "/services/weilding" },
+      { name: "roof", path: "/services/roof" },
     ],
   },
   { name: "Projects", path: "/projects" },
@@ -55,15 +63,19 @@ export function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b border-transparent",
         isScrolled
           ? "bg-background/80 backdrop-blur-md border-border shadow-sm py-3"
-          : "bg-transparent py-5"
+          : "bg-transparent py-5",
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="bg-white text-primary-foreground p-2 rounded-lg group-hover:scale-105 transition-transform">
-            <Image src="/images/Logo.png" alt="MYL Constructions" width={50} height={50} />
-            
+            <Image
+              src="/images/Logo.png"
+              alt="MYL Constructions"
+              width={50}
+              height={50}
+            />
           </div>
           <span className="font-heading font-bold text-xl tracking-tight">
             MYL <span className="text-primary">Constructions</span>
@@ -81,7 +93,7 @@ export function Navbar() {
                       <NavigationMenuTrigger
                         className={cn(
                           "bg-transparent hover:bg-secondary/50 focus:bg-secondary/50",
-                          pathname.startsWith(route.path) && "text-primary"
+                          pathname.startsWith(route.path) && "text-primary",
                         )}
                       >
                         {route.name}
@@ -95,7 +107,7 @@ export function Navbar() {
                                 className={cn(
                                   "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-secondary/50 hover:text-primary focus:bg-secondary/50 focus:text-primary",
                                   pathname === item.path &&
-                                    "bg-secondary/50 text-primary font-medium"
+                                    "bg-secondary/50 text-primary font-medium",
                                 )}
                               >
                                 {item.name}
@@ -111,7 +123,7 @@ export function Navbar() {
                       className={cn(
                         navigationMenuTriggerStyle(),
                         "bg-transparent hover:bg-secondary/50 focus:bg-secondary/50",
-                        pathname === route.path && "text-primary font-medium"
+                        pathname === route.path && "text-primary font-medium",
                       )}
                     >
                       {route.name}
@@ -126,7 +138,14 @@ export function Navbar() {
         {/* Actions */}
         <div className="hidden lg:flex items-center gap-4">
           <ThemeToggle />
-          <Link href="/quote" className={buttonVariants({ variant: "default", size: "default", className: "rounded-full font-medium px-6" })}>
+          <Link
+            href="/quote"
+            className={buttonVariants({
+              variant: "default",
+              size: "default",
+              className: "rounded-full font-medium px-6",
+            })}
+          >
             Get Quotation
           </Link>
         </div>
@@ -161,7 +180,7 @@ export function Navbar() {
                     href={route.path}
                     className={cn(
                       "text-lg font-medium py-2 transition-colors hover:text-primary",
-                      pathname === route.path && "text-primary"
+                      pathname === route.path && "text-primary",
                     )}
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -175,7 +194,8 @@ export function Navbar() {
                           href={item.path}
                           className={cn(
                             "py-2 text-muted-foreground hover:text-primary transition-colors",
-                            pathname === item.path && "text-primary font-medium"
+                            pathname === item.path &&
+                              "text-primary font-medium",
                           )}
                           onClick={() => setMobileMenuOpen(false)}
                         >
@@ -187,7 +207,15 @@ export function Navbar() {
                 </div>
               ))}
               <div className="pt-4 border-t border-border flex flex-col gap-4">
-                <Link href="/quote" onClick={() => setMobileMenuOpen(false)} className={buttonVariants({ variant: "default", size: "lg", className: "w-full rounded-full" })}>
+                <Link
+                  href="/quote"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={buttonVariants({
+                    variant: "default",
+                    size: "lg",
+                    className: "w-full rounded-full",
+                  })}
+                >
                   Get Quotation
                 </Link>
               </div>
