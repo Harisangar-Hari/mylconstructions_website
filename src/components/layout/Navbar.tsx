@@ -78,16 +78,20 @@ export function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 h-14 border-b border-border bg-background/95 shadow-sm backdrop-blur-md sm:h-16">
         <div className="container mx-auto flex h-full items-center justify-between px-3 sm:px-6 lg:px-8">
-          <Link href="/" className="group flex items-center gap-2">
-            <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
+          <Link
+            href="/"
+            className="group flex min-w-0 items-center gap-1.5 sm:gap-2"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white p-1.5 text-primary-foreground transition-transform group-hover:scale-105 sm:h-10 sm:w-10 sm:p-2">
               <Image
                 src="/images/Logo.png"
                 alt="MYL Constructions"
-                width={50}
-                height={50}
+                width={36}
+                height={36}
+                className="h-full w-full object-contain"
               />
             </div>
-            <span className="font-heading text-sm font-bold tracking-tight sm:text-xl">
+            <span className="font-heading text-[0.78rem] font-bold leading-none tracking-tight sm:text-xl">
               MYL <span className="text-primary">Constructions</span>
             </span>
           </Link>

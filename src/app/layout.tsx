@@ -109,7 +109,7 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <Navbar />
 
-            <main className="flex-grow pt-24">{children}</main>
+            <main className="flex-grow pt-14 sm:pt-16">{children}</main>
 
             <Footer />
           </SmoothScrollProvider>

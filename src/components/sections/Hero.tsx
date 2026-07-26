@@ -26,7 +26,7 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-20 sm:py-28 lg:py-32"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24"
     >
       <motion.div style={{ y }} className="absolute inset-0 h-[125%] w-full">
         <Image
