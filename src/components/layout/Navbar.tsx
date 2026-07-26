@@ -75,99 +75,101 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border bg-background/95 shadow-sm backdrop-blur-md">
-      <div className="container mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
-            <Image
-              src="/images/Logo.png"
-              alt="MYL Constructions"
-              width={50}
-              height={50}
-            />
-          </div>
-          <span className="font-heading text-base font-bold tracking-tight sm:text-xl">
-            MYL <span className="text-primary">Constructions</span>
-          </span>
-        </Link>
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border bg-background/95 shadow-sm backdrop-blur-md">
+        <div className="container mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="group flex items-center gap-2">
+            <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
+              <Image
+                src="/images/Logo.png"
+                alt="MYL Constructions"
+                width={50}
+                height={50}
+              />
+            </div>
+            <span className="font-heading text-base font-bold tracking-tight sm:text-xl">
+              MYL <span className="text-primary">Constructions</span>
+            </span>
+          </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <NavigationMenu>
-            <NavigationMenuList>
-              {routes.map((route) => (
-                <NavigationMenuItem key={route.name}>
-                  {route.subItems ? (
-                    <>
-                      <NavigationMenuTrigger
+          <div className="hidden items-center gap-6 lg:flex">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {routes.map((route) => (
+                  <NavigationMenuItem key={route.name}>
+                    {route.subItems ? (
+                      <>
+                        <NavigationMenuTrigger
+                          className={cn(
+                            "bg-transparent hover:bg-secondary/50 focus:bg-secondary/50",
+                            pathname.startsWith(route.path) && "text-primary",
+                          )}
+                        >
+                          {route.name}
+                        </NavigationMenuTrigger>
+                        <NavigationMenuContent>
+                          <ul className="grid w-[200px] gap-3 rounded-xl border border-border bg-popover/95 p-4 shadow-lg backdrop-blur-md">
+                            {route.subItems.map((item) => (
+                              <li key={item.name}>
+                                <Link
+                                  href={item.path}
+                                  className={cn(
+                                    "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-secondary/50 hover:text-primary focus:bg-secondary/50 focus:text-primary",
+                                    pathname === item.path &&
+                                      "bg-secondary/50 text-primary font-medium",
+                                  )}
+                                >
+                                  {item.name}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </NavigationMenuContent>
+                      </>
+                    ) : (
+                      <Link
+                        href={route.path}
                         className={cn(
+                          navigationMenuTriggerStyle(),
                           "bg-transparent hover:bg-secondary/50 focus:bg-secondary/50",
-                          pathname.startsWith(route.path) && "text-primary",
+                          pathname === route.path && "text-primary font-medium",
                         )}
                       >
                         {route.name}
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent>
-                        <ul className="grid w-[200px] gap-3 rounded-xl border border-border bg-popover/95 p-4 shadow-lg backdrop-blur-md">
-                          {route.subItems.map((item) => (
-                            <li key={item.name}>
-                              <Link
-                                href={item.path}
-                                className={cn(
-                                  "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-secondary/50 hover:text-primary focus:bg-secondary/50 focus:text-primary",
-                                  pathname === item.path &&
-                                    "bg-secondary/50 text-primary font-medium",
-                                )}
-                              >
-                                {item.name}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </NavigationMenuContent>
-                    </>
-                  ) : (
-                    <Link
-                      href={route.path}
-                      className={cn(
-                        navigationMenuTriggerStyle(),
-                        "bg-transparent hover:bg-secondary/50 focus:bg-secondary/50",
-                        pathname === route.path && "text-primary font-medium",
-                      )}
-                    >
-                      {route.name}
-                    </Link>
-                  )}
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
+                      </Link>
+                    )}
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <ThemeToggle />
-          <Link
-            href="/quote"
-            className={buttonVariants({
-              variant: "default",
-              size: "default",
-              className: "rounded-full px-5 font-medium sm:px-6",
-            })}
-          >
-            Get Quotation
-          </Link>
-        </div>
+          <div className="hidden items-center gap-4 lg:flex">
+            <ThemeToggle />
+            <Link
+              href="/quote"
+              className={buttonVariants({
+                variant: "default",
+                size: "default",
+                className: "rounded-full px-5 font-medium sm:px-6",
+              })}
+            >
+              Get Quotation
+            </Link>
+          </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
-          <ThemeToggle />
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="-mr-2 rounded-full p-2 relative z-50 text-foreground"
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="flex items-center gap-3 lg:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="-mr-2 rounded-full p-2 relative z-50 text-foreground"
+              aria-label="Toggle Menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <AnimatePresence>
         {mobileMenuOpen && (
@@ -248,6 +250,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
