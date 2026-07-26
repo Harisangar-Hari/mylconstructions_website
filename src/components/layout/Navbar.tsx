@@ -44,7 +44,6 @@ const routes = [
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileOpenSections, setMobileOpenSections] = useState<
     Record<string, boolean>
@@ -52,32 +51,22 @@ export function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
     if (typeof document === "undefined") return;
 
     const originalOverflow = document.body.style.overflow;
-    const originalHeight = document.body.style.height;
+    const htmlOverflow = document.documentElement.style.overflow;
 
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
-      document.body.style.height = "100dvh";
+      document.documentElement.style.overflow = "hidden";
     } else {
       document.body.style.overflow = originalOverflow;
-      document.body.style.height = originalHeight;
+      document.documentElement.style.overflow = htmlOverflow;
     }
 
     return () => {
       document.body.style.overflow = originalOverflow;
-      document.body.style.height = originalHeight;
+      document.documentElement.style.overflow = htmlOverflow;
     };
   }, [mobileMenuOpen]);
 
@@ -86,14 +75,7 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ease-in-out border-b border-transparent",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-border shadow-sm"
-          : "bg-transparent",
-      )}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border bg-background/95 shadow-sm backdrop-blur-md">
       <div className="container mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2">
           <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
@@ -179,10 +161,7 @@ export function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={cn(
-              "-mr-2 rounded-full p-2 relative z-50",
-              isScrolled ? "text-foreground" : "text-white",
-            )}
+            className="-mr-2 rounded-full p-2 relative z-50 text-foreground"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
