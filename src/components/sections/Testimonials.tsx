@@ -53,14 +53,14 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="relative w-full overflow-hidden flex bg-transparent py-4">
+      <div className="relative flex w-full max-w-full overflow-hidden bg-transparent py-4">
         {/* Gradient Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
+        <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-background to-transparent z-10 sm:w-24" />
+        <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-background to-transparent z-10 sm:w-24" />
 
         <motion.div
-          className="flex whitespace-nowrap items-stretch gap-6 px-4"
-          animate={{ x: [0, -1600] }}
+          className="flex w-max items-stretch gap-4 px-4 sm:gap-6"
+          animate={{ x: ["0%", "-50%"] }}
           transition={{
             repeat: Infinity,
             repeatType: "loop",
@@ -69,12 +69,18 @@ export function Testimonials() {
           }}
         >
           {sliderItems.map((testimonial, i) => (
-            <Card key={i} className="w-[350px] md:w-[450px] shrink-0 bg-card border-border hover:border-primary/30 transition-colors shadow-sm">
+            <Card
+              key={i}
+              className="w-[280px] shrink-0 border-border bg-card shadow-sm transition-colors hover:border-primary/30 sm:w-[340px] md:w-[420px]"
+            >
               <CardContent className="p-8 flex flex-col h-full whitespace-normal">
                 <Quote className="w-10 h-10 text-primary/20 mb-4" />
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonial.rating)].map((_, idx) => (
-                    <Star key={idx} className="w-4 h-4 fill-primary text-primary" />
+                    <Star
+                      key={idx}
+                      className="w-4 h-4 fill-primary text-primary"
+                    />
                   ))}
                 </div>
                 <p className="text-muted-foreground italic mb-8 flex-grow text-lg">
@@ -85,8 +91,12 @@ export function Testimonials() {
                     {testimonial.initials}
                   </div>
                   <div>
-                    <h4 className="font-heading font-bold text-foreground">{testimonial.name}</h4>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                    <h4 className="font-heading font-bold text-foreground">
+                      {testimonial.name}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">
+                      {testimonial.role}
+                    </p>
                   </div>
                 </div>
               </CardContent>
