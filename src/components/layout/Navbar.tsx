@@ -46,6 +46,9 @@ const routes = [
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOpenSections, setMobileOpenSections] = useState<
+    Record<string, boolean>
+  >({});
   const pathname = usePathname();
 
   useEffect(() => {
@@ -78,15 +81,20 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  const toggleSection = (name: string) => {
+    setMobileOpenSections((s) => ({ ...s, [name]: !s[name] }));
+  };
+
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b border-transparent py-4",
-        isScrolled &&
-          "bg-background/80 backdrop-blur-md border-border shadow-sm",
+        "fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-300 ease-in-out border-b border-transparent",
+        isScrolled
+          ? "bg-background/80 backdrop-blur-md border-border shadow-sm"
+          : "bg-transparent",
       )}
     >
-      <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="group flex items-center gap-2">
           <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
             <Image
@@ -185,26 +193,45 @@ export function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-border bg-background/95 backdrop-blur-xl"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: "easeInOut" }}
+            className="lg:hidden fixed inset-0 z-40 bg-background/95 backdrop-blur-xl"
           >
-            <div className="container mx-auto flex flex-col gap-4 px-4 py-6 sm:px-6">
+            <div className="container mx-auto h-full max-h-[100dvh] overflow-y-auto px-4 pt-16 pb-8 sm:px-6">
               {routes.map((route) => (
                 <div key={route.name} className="flex flex-col gap-2">
-                  <Link
-                    href={route.path}
-                    className={cn(
-                      "py-2 text-lg font-medium transition-colors hover:text-primary",
-                      pathname === route.path && "text-primary",
-                    )}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {route.name}
-                  </Link>
-                  {route.subItems && (
+                  {route.subItems ? (
+                    <button
+                      onClick={() => toggleSection(route.name)}
+                      className={cn(
+                        "flex w-full items-center justify-between py-3 text-left text-lg font-medium transition-colors",
+                        pathname === route.path
+                          ? "text-primary"
+                          : "text-foreground",
+                      )}
+                      aria-expanded={!!mobileOpenSections[route.name]}
+                    >
+                      <span>{route.name}</span>
+                      <span className="ml-2 text-sm text-muted-foreground">
+                        {mobileOpenSections[route.name] ? "−" : "+"}
+                      </span>
+                    </button>
+                  ) : (
+                    <Link
+                      href={route.path}
+                      className={cn(
+                        "py-3 text-lg font-medium transition-colors",
+                        pathname === route.path && "text-primary",
+                      )}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {route.name}
+                    </Link>
+                  )}
+
+                  {route.subItems && mobileOpenSections[route.name] && (
                     <div className="ml-2 flex flex-col gap-2 border-l border-border pl-4">
                       {route.subItems.map((item) => (
                         <Link
@@ -224,6 +251,7 @@ export function Navbar() {
                   )}
                 </div>
               ))}
+
               <div className="flex flex-col gap-4 border-t border-border pt-4">
                 <Link
                   href="/quote"
