@@ -76,8 +76,8 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 border-b border-border bg-background/95 shadow-sm backdrop-blur-md">
-        <div className="container mx-auto flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
+      <header className="fixed top-0 left-0 right-0 z-50 h-14 border-b border-border bg-background/95 shadow-sm backdrop-blur-md sm:h-16">
+        <div className="container mx-auto flex h-full items-center justify-between px-3 sm:px-6 lg:px-8">
           <Link href="/" className="group flex items-center gap-2">
             <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
               <Image
@@ -87,7 +87,7 @@ export function Navbar() {
                 height={50}
               />
             </div>
-            <span className="font-heading text-base font-bold tracking-tight sm:text-xl">
+            <span className="font-heading text-sm font-bold tracking-tight sm:text-xl">
               MYL <span className="text-primary">Constructions</span>
             </span>
           </Link>
@@ -162,7 +162,7 @@ export function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="-mr-2 rounded-full p-2 relative z-50 text-foreground"
+              className="relative z-50 -mr-1 rounded-full p-2 text-foreground"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

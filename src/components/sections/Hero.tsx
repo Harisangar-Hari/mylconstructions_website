@@ -26,7 +26,7 @@ export function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-24 sm:py-28 lg:py-32"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-20 sm:py-28 lg:py-32"
     >
       <motion.div style={{ y }} className="absolute inset-0 h-[125%] w-full">
         <Image
@@ -47,7 +47,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-md"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:text-sm"
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
             <span>Premium Construction in Sri Lanka</span>
@@ -57,7 +57,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="mb-6 text-4xl font-heading font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+            className="mb-5 text-3xl font-heading font-bold leading-[1.05] tracking-tight text-white sm:mb-6 sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
             Building Sri Lanka&apos;s <br />
             <span className="bg-gradient-to-r from-primary to-orange-300 bg-clip-text text-transparent">
@@ -69,7 +69,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="mb-8 max-w-2xl text-base leading-relaxed text-gray-200 sm:text-lg md:text-xl"
+            className="mb-7 max-w-2xl text-sm leading-relaxed text-gray-200 sm:mb-8 sm:text-lg md:text-xl"
           >
             Delivering high-end residential, commercial, and industrial
             engineering solutions. Experience uncompromised quality and modern
@@ -88,7 +88,7 @@ export function Hero() {
                 variant: "default",
                 size: "lg",
                 className:
-                  "h-12 rounded-full px-6 text-base sm:h-14 sm:px-8 sm:text-lg",
+                  "h-11 rounded-full px-5 text-sm sm:h-14 sm:px-8 sm:text-lg",
               })}
             >
               View Our Work
@@ -100,7 +100,7 @@ export function Hero() {
                 variant: "outline",
                 size: "lg",
                 className:
-                  "h-12 rounded-full border-white/20 bg-background/10 px-6 text-base text-white backdrop-blur-md hover:bg-white/20 hover:text-white sm:h-14 sm:px-8 sm:text-lg",
+                  "h-11 rounded-full border-white/20 bg-background/10 px-5 text-sm text-white backdrop-blur-md hover:bg-white/20 hover:text-white sm:h-14 sm:px-8 sm:text-lg",
               })}
             >
               Contact Us <ArrowRight className="ml-2 h-5 w-5" />
@@ -113,21 +113,21 @@ export function Hero() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
-          className="mt-10 grid gap-3 sm:grid-cols-2 md:absolute md:bottom-8 md:right-4 md:left-auto md:mt-0 md:grid-cols-3 md:gap-4 lg:right-8 xl:right-10"
+          className="mt-8 grid gap-2.5 sm:grid-cols-2 md:absolute md:bottom-8 md:right-4 md:left-auto md:mt-0 md:grid-cols-3 md:gap-4 lg:right-8 xl:right-10"
         >
           {stats.map((stat, i) => (
             <div
               key={i}
-              className="flex items-center gap-4 rounded-2xl border border-white/20 bg-slate-950/80 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+              className="flex items-center gap-3 rounded-2xl border border-white/20 bg-slate-950/80 p-3 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:gap-4 sm:p-5"
             >
               <div className="rounded-full bg-primary/20 p-3 text-primary">
                 <stat.icon size={24} />
               </div>
               <div>
-                <p className="font-heading text-xl font-bold text-white">
+                <p className="font-heading text-lg font-bold text-white sm:text-xl">
                   {stat.value}
                 </p>
-                <p className="text-sm text-gray-300">{stat.label}</p>
+                <p className="text-xs text-gray-300 sm:text-sm">{stat.label}</p>
               </div>
             </div>
           ))}
