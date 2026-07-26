@@ -4,8 +4,8 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { ArrowRight, ChevronRight, Building2, HardHat, Award } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight, Building2, HardHat, Award } from "lucide-react";
 
 const stats = [
   { icon: Building2, label: "Projects", value: "175+" },
@@ -24,15 +24,11 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
 
   return (
-    <section 
-      ref={containerRef} 
-      className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden"
+    <section
+      ref={containerRef}
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden py-24 sm:py-28 lg:py-32"
     >
-      {/* Background with Parallax */}
-      <motion.div 
-        style={{ y }} 
-        className="absolute inset-0 w-full h-[120%]"
-      >
+      <motion.div style={{ y }} className="absolute inset-0 h-[125%] w-full">
         <Image
           src="/images/hero-bg.png"
           alt="Luxury Construction Site"
@@ -41,32 +37,30 @@ export function Hero() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        {/* Dark Overlays for Cinematic Feel */}
-        <div className="absolute inset-0 bg-black/60 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent z-10" />
+        <div className="absolute inset-0 z-10 bg-black/60" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent" />
       </motion.div>
 
-      {/* Content */}
-      <div className="container relative z-20 mx-auto px-4 md:px-6 pt-20">
+      <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary-foreground backdrop-blur-md mb-6"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-medium text-white backdrop-blur-md"
           >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-sm font-medium">Premium Construction in Sri Lanka</span>
+            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+            <span>Premium Construction in Sri Lanka</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white tracking-tight leading-[1.1] mb-6"
+            className="mb-6 text-4xl font-heading font-bold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
           >
             Building Sri Lanka&apos;s <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-300">
+            <span className="bg-gradient-to-r from-primary to-orange-300 bg-clip-text text-transparent">
               Future With Precision
             </span>
           </motion.h1>
@@ -75,51 +69,70 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed"
+            className="mb-8 max-w-2xl text-base leading-relaxed text-gray-200 sm:text-lg md:text-xl"
           >
-            Delivering high-end residential, commercial, and industrial engineering solutions. Experience uncompromised quality and modern cinematic architecture.
+            Delivering high-end residential, commercial, and industrial
+            engineering solutions. Experience uncompromised quality and modern
+            cinematic architecture.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-12"
+            className="mt-8 flex flex-col items-stretch gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4"
           >
-            <Link href="/projects" className={buttonVariants({ variant: "default", size: "lg", className: "h-14 px-8 text-lg rounded-full" })}>
+            <Link
+              href="/projects"
+              className={buttonVariants({
+                variant: "default",
+                size: "lg",
+                className:
+                  "h-12 rounded-full px-6 text-base sm:h-14 sm:px-8 sm:text-lg",
+              })}
+            >
               View Our Work
             </Link>
-            
-            <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg", className: "h-14 px-8 text-lg rounded-full bg-background/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20 hover:text-white" })}>
+
+            <Link
+              href="/contact"
+              className={buttonVariants({
+                variant: "outline",
+                size: "lg",
+                className:
+                  "h-12 rounded-full border-white/20 bg-background/10 px-6 text-base text-white backdrop-blur-md hover:bg-white/20 hover:text-white sm:h-14 sm:px-8 sm:text-lg",
+              })}
+            >
               Contact Us <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </motion.div>
         </div>
-      </div>
 
-      {/* Floating Statistics Cards */}
-      <motion.div
-        style={{ opacity }}
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
-        className="absolute bottom-10 right-4 md:right-10 z-20 hidden md:flex gap-4"
-      >
-        {stats.map((stat, i) => (
-          <div 
-            key={i}
-            className="bg-background/40 backdrop-blur-xl border border-white/10 rounded-2xl p-5 flex items-center gap-4 shadow-2xl hover:-translate-y-2 transition-transform duration-300"
-          >
-            <div className="bg-primary/20 p-3 rounded-full text-primary">
-              <stat.icon size={24} />
+        <motion.div
+          style={{ opacity }}
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
+          className="mt-10 grid gap-3 sm:grid-cols-2 md:absolute md:bottom-8 md:right-4 md:left-auto md:mt-0 md:grid-cols-3 md:gap-4 lg:right-8 xl:right-10"
+        >
+          {stats.map((stat, i) => (
+            <div
+              key={i}
+              className="flex items-center gap-4 rounded-2xl border border-white/20 bg-slate-950/80 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:p-5"
+            >
+              <div className="rounded-full bg-primary/20 p-3 text-primary">
+                <stat.icon size={24} />
+              </div>
+              <div>
+                <p className="font-heading text-xl font-bold text-white">
+                  {stat.value}
+                </p>
+                <p className="text-sm text-gray-300">{stat.label}</p>
+              </div>
             </div>
-            <div>
-              <p className="text-2xl font-heading font-bold text-white">{stat.value}</p>
-              <p className="text-sm text-gray-300">{stat.label}</p>
-            </div>
-          </div>
-        ))}
-      </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

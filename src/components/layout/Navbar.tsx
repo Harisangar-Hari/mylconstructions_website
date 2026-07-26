@@ -5,8 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Building2 } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 import {
@@ -39,7 +39,6 @@ const routes = [
       { name: "roof", path: "/services/roof" },
     ],
   },
-  { name: "Projects", path: "/projects" },
   { name: "Blog", path: "/blog" },
   { name: "Contact", path: "/contact" },
 ];
@@ -53,9 +52,31 @@ export function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    const originalOverflow = document.body.style.overflow;
+    const originalHeight = document.body.style.height;
+
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+      document.body.style.height = "100dvh";
+    } else {
+      document.body.style.overflow = originalOverflow;
+      document.body.style.height = originalHeight;
+    }
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      document.body.style.height = originalHeight;
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
@@ -66,10 +87,9 @@ export function Navbar() {
           : "bg-transparent py-5",
       )}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-white text-primary-foreground p-2 rounded-lg group-hover:scale-105 transition-transform">
+      <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="group flex items-center gap-2">
+          <div className="rounded-lg bg-white p-2 text-primary-foreground transition-transform group-hover:scale-105">
             <Image
               src="/images/Logo.png"
               alt="MYL Constructions"
@@ -77,13 +97,12 @@ export function Navbar() {
               height={50}
             />
           </div>
-          <span className="font-heading font-bold text-xl tracking-tight">
+          <span className="font-heading text-base font-bold tracking-tight sm:text-xl">
             MYL <span className="text-primary">Constructions</span>
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden items-center gap-6 lg:flex">
           <NavigationMenu>
             <NavigationMenuList>
               {routes.map((route) => (
@@ -99,7 +118,7 @@ export function Navbar() {
                         {route.name}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
-                        <ul className="grid w-[200px] gap-3 p-4 bg-popover/95 backdrop-blur-md rounded-xl shadow-lg border border-border">
+                        <ul className="grid w-[200px] gap-3 rounded-xl border border-border bg-popover/95 p-4 shadow-lg backdrop-blur-md">
                           {route.subItems.map((item) => (
                             <li key={item.name}>
                               <Link
@@ -135,27 +154,25 @@ export function Navbar() {
           </NavigationMenu>
         </div>
 
-        {/* Actions */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden items-center gap-4 lg:flex">
           <ThemeToggle />
           <Link
             href="/quote"
             className={buttonVariants({
               variant: "default",
               size: "default",
-              className: "rounded-full font-medium px-6",
+              className: "rounded-full px-5 font-medium sm:px-6",
             })}
           >
             Get Quotation
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <div className="lg:hidden flex items-center gap-4">
+        <div className="flex items-center gap-3 lg:hidden">
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 -mr-2 text-foreground"
+            className="-mr-2 rounded-full p-2 text-foreground"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -163,7 +180,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -171,15 +187,15 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden"
+            className="lg:hidden max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-border bg-background/95 backdrop-blur-xl"
           >
-            <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
+            <div className="container mx-auto flex flex-col gap-4 px-4 py-6 sm:px-6">
               {routes.map((route) => (
                 <div key={route.name} className="flex flex-col gap-2">
                   <Link
                     href={route.path}
                     className={cn(
-                      "text-lg font-medium py-2 transition-colors hover:text-primary",
+                      "py-2 text-lg font-medium transition-colors hover:text-primary",
                       pathname === route.path && "text-primary",
                     )}
                     onClick={() => setMobileMenuOpen(false)}
@@ -187,13 +203,13 @@ export function Navbar() {
                     {route.name}
                   </Link>
                   {route.subItems && (
-                    <div className="flex flex-col pl-4 gap-2 border-l border-border ml-2">
+                    <div className="ml-2 flex flex-col gap-2 border-l border-border pl-4">
                       {route.subItems.map((item) => (
                         <Link
                           key={item.name}
                           href={item.path}
                           className={cn(
-                            "py-2 text-muted-foreground hover:text-primary transition-colors",
+                            "py-2 text-muted-foreground transition-colors hover:text-primary",
                             pathname === item.path &&
                               "text-primary font-medium",
                           )}
@@ -206,7 +222,7 @@ export function Navbar() {
                   )}
                 </div>
               ))}
-              <div className="pt-4 border-t border-border flex flex-col gap-4">
+              <div className="flex flex-col gap-4 border-t border-border pt-4">
                 <Link
                   href="/quote"
                   onClick={() => setMobileMenuOpen(false)}
