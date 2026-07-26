@@ -81,10 +81,9 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b border-transparent",
-        isScrolled
-          ? "bg-background/80 backdrop-blur-md border-border shadow-sm py-3"
-          : "bg-transparent py-5",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b border-transparent py-4",
+        isScrolled &&
+          "bg-background/80 backdrop-blur-md border-border shadow-sm",
       )}
     >
       <div className="container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -172,7 +171,10 @@ export function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="-mr-2 rounded-full p-2 text-foreground"
+            className={cn(
+              "-mr-2 rounded-full p-2 relative z-50",
+              isScrolled ? "text-foreground" : "text-white",
+            )}
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
